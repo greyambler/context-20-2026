@@ -1,12 +1,23 @@
 {
   "name": "context-20-2026",
-  "version": "1.0.0",
-  "description": "Прототипное наследование и функции-конструкторы Task for 20",
-  "main": "index.js",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "format": "prettier --write .",
+    "lint": "npx prettier --check . && npx eslint .",
+    "lint:fix": "npx prettier --write . && npx eslint --fix .",
+    "prepare": "husky",
+    "test": "npx vitest --dom"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC"
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "vite": "^8.4.0"
+  }
 }
