@@ -3,11 +3,45 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="src/style.css" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>context-20-2026</title>
   </head>
+
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
+    <div id="app">
+      <!-- <script type="module" src="/src/main.js"></script> -->
+
+      <header>
+        <div class="container header-container">
+          <h1>Task for 20</h1>
+        </div>
+      </header>
+
+      <main class="container">
+        <h2>Решить задачи на контекст</h2>
+        <ul>
+          <li>создать новый репозиторий</li>
+          <li>создать новый репозиторий</li>
+          <li>решить предложенный набор задач (и покрыть их тестами от 50%)</li>
+          <li>открыть PR с релеватными изменениямяи</li>
+          <li>сделать ревью 1 PR другого студента</li>
+        </ul>
+
+        <div class="label-wrapper">
+          <label class="result-function"></label>
+          <button type="button" class="run-button" aria-label="Clear input">Выполнить</button>
+        </div>
+
+        <script type="module" src="src/script.js"></script>
+      </main>
+      <footer>
+        <div class="container">
+          <p>№ - 28 10/12/2026</p>
+          <p>Прототипное наследование и функции-конструкторы</p>
+        </div>
+      </footer>
+    </div>
   </body>
 </html>
