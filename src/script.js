@@ -6,7 +6,7 @@ const person = { name: 'Алиса' };
 const greetAlice = greet.myBind(person, 'Привет');
 
 const label_result_function = document.querySelector('.result-function');
-const run_button = document.querySelector('.run-button');
+const run_button = document.querySelector('#run-button');
 
 run_button.addEventListener('click', (event) => {
   event.preventDefault();
