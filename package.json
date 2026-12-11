@@ -1,0 +1,12 @@
+{
+  "name": "context-20-2026",
+  "version": "1.0.0",
+  "description": "Прототипное наследование и функции-конструкторы Task for 20",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC"
+}
