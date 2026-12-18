@@ -2,32 +2,32 @@ import './style.css';
 
 document.querySelector('#app').innerHTML = `
 <div class="first">
-// <header>
-//   <div class="container header-container">
-//     <h1>Task for 20</h1>
-//   </div>
-// </header>
-// <main class="container">
-//   <h2>Решить задачи на контекст</h2>
-//     <ul>
-//     <li>создать новый репозиторий</li>
-//     <li>создать новый репозиторий</li>
-//     <li>решить предложенный набор задач (и покрыть их тестами от 50%)</li>
-//     <li>открыть PR с релеватными изменениямяи</li>
-//     <li>сделать ревью 1 PR другого студента</li>
-//   </ul>
+      <header>
+        <div class="container header-container">
+          <h1>Task for 22</h1>
+        </div>
+      </header>
 
-//   <div class="label-wrapper">
-//     <label class="result-function"></label>
-//     <button type="button" class="run-button" id="run-button">Выполнить</button>
-//   </div>
-// </main>
+      <main class="container">
+        <h2>Решить задачи на асинхронность</h2>
+        <ul>
+          <li>в репозитории прошлого задания сделать новую ветку</li>
+          <li>решить предложенный набор задач (и покрыть их тестами от 50%)</li>
+          <li>открыть PR с релеватными изменениямяи</li>
+          <li>сделать ревью 1 PR другого студента</li>
+        </ul>
 
-// <footer>
-//   <div class="container">
-//     <p>№ - 28 10/12/2026</p>
-//       <p>Прототипное наследование и функции-конструкторы</p>
-//     </div>
-//   </footer>
+        <script type="module" src="src/script.js"></script>
+      </main>
+      <footer>
+        <div class="container">
+          <p>№ - 30 17/12/2026</p>
+          <p>
+            Итоги по синтаксису JS. Что делать, если что-то не работает? Где искать документацию и
+            помощь. Решение вопросов по текущим домашним заданиям
+          </p>
+        </div>
+      </footer>
+    </div>
 </div>
 `;
