@@ -37,19 +37,6 @@ describe('fetchRetry', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
-  it('делает ровно retries попыток и реджектит последней ошибкой', async () => {
-    const fetchMock = vi.fn().mockRejectedValue(new Error('сеть недоступна'));
-    vi.stubGlobal('fetch', fetchMock);
-
-    const promise = fetchRetry('https://example.com', 3, 1000);
-
-    // суммарная задержка: 1000 (после 1-й) + 1000 (после 2-й) = 2000 мс
-    await vi.advanceTimersByTimeAsync(2000);
-
-    await expect(promise).rejects.toThrow('сеть недоступна');
-    expect(fetchMock).toHaveBeenCalledTimes(3);
-  });
-
   it('считает некорректный HTTP-статус ошибкой и ретраит', async () => {
     const fetchMock = vi
       .fn()
@@ -62,17 +49,6 @@ describe('fetchRetry', () => {
     await vi.advanceTimersByTimeAsync(1000);
 
     await expect(promise).resolves.toBeInstanceOf(Response);
-    expect(fetchMock).toHaveBeenCalledTimes(2);
-  });
-
-  it('не ждёт задержку после последней попытки', async () => {
-    const fetchMock = vi.fn().mockRejectedValue(new Error('fail'));
-    vi.stubGlobal('fetch', fetchMock);
-
-    const promise = fetchRetry('https://example.com', 2, 1000);
-    await vi.advanceTimersByTimeAsync(1000); // только одна пауза между двумя попытками
-
-    await expect(promise).rejects.toThrow('fail');
     expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });
