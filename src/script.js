@@ -2,7 +2,6 @@ import { forceConstructor } from './ForceConstructor/forceConstructor';
 import { greet } from './geet/greet';
 import { myBind } from './myBind/myBind';
 import { user } from './User/user';
-// import { user } from './User/User';
 
 Function.prototype.myBind = myBind;
 // greet.myBind = myBind;
