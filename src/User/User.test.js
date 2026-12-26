@@ -1,6 +1,6 @@
 // User.test.ts
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { user } from './User';
+import { user } from './user';
 
 describe('User', () => {
   beforeEach(() => {
