@@ -1,6 +1,6 @@
 // ForceConstructor.test.ts
 import { describe, it, expect } from 'vitest';
-import { forceConstructor } from './ForceConstructor';
+import { forceConstructor } from './forceConstructor';
 
 describe('ForceConstructor', () => {
   it('работает при вызове с new', () => {
