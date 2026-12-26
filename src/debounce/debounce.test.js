@@ -16,24 +16,8 @@ describe('debounce', () => {
 
     vi.advanceTimersByTime(1);
     expect(spy).toHaveBeenCalledTimes(1);
-    expect(spy).toHaveBeenCalledWith('c'); // аргументы последнего вызова
+    expect(spy).toHaveBeenCalledWith('c');
 
     vi.useRealTimers();
   });
-
-  // it('сохраняет контекст this', () => {
-  //   vi.useFakeTimers();
-  //   const ctx = { name: 'input' };
-  //   let capturedThis;
-
-  //   const debounced = debounce(function (this) {
-  //     capturedThis = this;
-  //   }, 500);
-
-  //   debounced.call(ctx);
-  //   vi.advanceTimersByTime(500);
-
-  //   expect(capturedThis).toBe(ctx);
-  //   vi.useRealTimers();
-  // });
 });

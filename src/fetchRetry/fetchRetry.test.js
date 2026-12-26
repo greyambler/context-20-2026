@@ -31,7 +31,7 @@ describe('fetchRetry', () => {
 
     const promise = fetchRetry('https://example.com', 3, 1000);
 
-    await vi.advanceTimersByTimeAsync(1000); // проматываем задержку перед 2-й попыткой
+    await vi.advanceTimersByTimeAsync(1000);
 
     await expect(promise).resolves.toBeInstanceOf(Response);
     expect(fetchMock).toHaveBeenCalledTimes(2);

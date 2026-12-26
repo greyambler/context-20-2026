@@ -1,14 +1,14 @@
 export class Parallel {
   constructor(limit = Infinity) {
-    if (!Number.isInteger(limit) || limit < 1) {
+    if (limit !== Infinity && (!Number.isInteger(limit) || limit < 1)) {
       throw new Error('Лимит должен быть целым числом >= 1');
     }
     this.limit = limit;
     this.jobs = [];
     this.results = [];
-    this.nextIndex = 0; // индекс следующей задачи для запуска
-    this.running = 0; // сколько задач выполняется сейчас
-    this.finished = 0; // сколько задач завершилось
+    this.nextIndex = 0;
+    this.running = 0;
+    this.finished = 0;
     this.doneCallbacks = [];
   }
 
@@ -29,7 +29,6 @@ export class Parallel {
     return this;
   }
 
-  // Запускает задачи, пока есть свободные слоты
   _schedule() {
     while (this.running < this.limit && this.nextIndex < this.jobs.length) {
       const index = this.nextIndex++;
@@ -41,7 +40,7 @@ export class Parallel {
         this.finished++;
 
         this._maybeFinish();
-        this._schedule(); // освободился слот — сразу берём следующую задачу
+        this._schedule();
       });
     }
   }

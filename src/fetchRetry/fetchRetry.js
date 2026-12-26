@@ -11,16 +11,15 @@ export async function fetchRetry(url, retries = 3, delay = 1000) {
         throw new Error(`HTTP error: ${response.status} ${response.statusText}`);
       }
 
-      return response; // успех — результат как у обычного fetch
+      return response;
     } catch (error) {
       lastError = error;
 
-      // после последней попытки ждать не нужно
       if (attempt < retries) {
         await sleep(delay);
       }
     }
   }
 
-  throw lastError; // все попытки исчерпаны
+  throw lastError;
 }

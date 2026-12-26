@@ -11,5 +11,4 @@ export function promisify(fn) {
   };
 }
 
-// Преобразуем с помощью promisify
 export const promisifiedSum = promisify(sum_local);
