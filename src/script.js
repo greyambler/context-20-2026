@@ -1,7 +1,9 @@
 import { greet } from './geet/greet';
 import { myBind } from './myBind/myBind';
 
-greet.myBind = myBind;
+Function.prototype.myBind = myBind;
+// greet.myBind = myBind;
+
 const person = { name: 'Алиса' };
 const greetAlice = greet.myBind(person, 'Привет');
 

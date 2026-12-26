@@ -7,6 +7,7 @@ export function myBind(context) {
     //'Зачем нужно ловить что-то еще если задача поставлена именно так?';
     // Сама функция конечно более универсальная.
     const arg = args.concat(Array.prototype.slice.call(arguments));
+
     return fn.apply(context, arg);
   };
 }
