@@ -1,8 +1,8 @@
-// User.test.ts
+// user.test.ts
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { user } from './user';
 
-describe('User', () => {
+describe('user', () => {
   beforeEach(() => {
     // мокаем браузерные API, которых нет в node
     vi.stubGlobal('prompt', vi.fn());
