@@ -1,4 +1,4 @@
-export class User {
+export class user {
   constructor() {
     this.name = '';
     this.age = null;

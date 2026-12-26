@@ -1,6 +1,6 @@
 // User.test.ts
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { User } from './User';
+import { user } from './User';
 
 describe('User', () => {
   beforeEach(() => {
@@ -13,7 +13,7 @@ describe('User', () => {
   it('askName спрашивает имя и сохраняет его', () => {
     vi.mocked(prompt).mockReturnValue('Анна');
 
-    const u = new User();
+    const u = new user();
     u.askName();
 
     expect(prompt).toHaveBeenCalledWith('Как вас зовут?');
@@ -23,7 +23,7 @@ describe('User', () => {
   it('askAge спрашивает возраст и сохраняет его', () => {
     vi.mocked(prompt).mockReturnValue('30');
 
-    const u = new User();
+    const u = new user();
     u.askAge();
 
     expect(prompt).toHaveBeenCalledWith('Сколько вам лет?');
@@ -33,7 +33,7 @@ describe('User', () => {
   it('showAgeInConsole выводит возраст в консоль', () => {
     const logSpy = vi.spyOn(console, 'log');
 
-    const u = new User();
+    const u = new user();
     u.age = 42;
     u.showAgeInConsole();
 
@@ -41,7 +41,7 @@ describe('User', () => {
   });
 
   it('showNameInAlert показывает имя через alert', () => {
-    const u = new User();
+    const u = new user();
     u.name = 'Анна';
     u.showNameInAlert();
 
@@ -51,7 +51,7 @@ describe('User', () => {
   it('методы возвращают this — chaining работает', () => {
     vi.mocked(prompt).mockReturnValue('Анна');
 
-    const u = new User();
+    const u = new user();
     const result = u.askName().askAge().showAgeInConsole().showNameInAlert();
 
     expect(result).toBe(u);
